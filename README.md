@@ -1,0 +1,1 @@
+# fullstack-qa-automation-framework
