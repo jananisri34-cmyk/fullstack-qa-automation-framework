@@ -1,0 +1,16 @@
+[
+  {
+    "name": "Assertion failures (product defects)",
+    "matchedStatuses": ["failed"],
+    "messageRegex": ".*expected.*"
+  },
+  {
+    "name": "Element not found / timeout (test or environment issue)",
+    "matchedStatuses": ["broken", "failed"],
+    "traceRegex": ".*(TimeoutException|NoSuchElementException).*"
+  },
+  {
+    "name": "Broken tests",
+    "matchedStatuses": ["broken"]
+  }
+]
