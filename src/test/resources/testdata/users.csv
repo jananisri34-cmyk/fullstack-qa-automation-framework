@@ -1,0 +1,7 @@
+username,password,expectedError,description
+standard_user,wrong_password,Epic sadface: Username and password do not match any user in this service,valid user with wrong password
+unknown_user,secret_sauce,Epic sadface: Username and password do not match any user in this service,user that does not exist
+,secret_sauce,Epic sadface: Username is required,empty username
+standard_user,,Epic sadface: Password is required,empty password
+,,Epic sadface: Username is required,both fields empty
+STANDARD_USER,secret_sauce,Epic sadface: Username and password do not match any user in this service,username is case sensitive

@@ -1,0 +1,15 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!-- Full UI regression. Runs on pull requests and nightly. -->
+<suite name="UI Regression Suite" parallel="classes" thread-count="3">
+    <test name="UI Regression">
+        <groups>
+            <run>
+                <include name="regression"/>
+                <exclude name="known-defect"/>
+            </run>
+        </groups>
+        <packages>
+            <package name="com.qa.framework.ui"/>
+        </packages>
+    </test>
+</suite>
