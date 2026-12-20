@@ -1,0 +1,11 @@
+target/
+allure-results/
+allure-report/
+.allure/
+*.class
+*.log
+.idea/
+*.iml
+.vscode/
+.DS_Store
+newman/
