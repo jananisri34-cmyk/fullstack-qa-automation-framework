@@ -9,6 +9,7 @@
         </groups>
         <classes>
             <class name="com.qa.framework.ui.KnownDefectTests"/>
+            <class name="com.qa.framework.api.BookingApiTests"/>
         </classes>
     </test>
 </suite>
