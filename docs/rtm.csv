@@ -1,0 +1,26 @@
+Requirement ID,Requirement,Manual Test Cases,Automated Tests,Test Method,Status
+REQ-01,User can log in with valid credentials,TC-LOG-01,UI-01,LoginTests.validLoginLandsOnInventory,Pass
+REQ-02,Locked users cannot log in,TC-LOG-02,UI-02,LoginTests.lockedOutUserSeesError,Pass
+REQ-03,Invalid or empty credentials show a clear error,TC-LOG-03 to TC-LOG-08,UI-03,LoginTests.invalidLoginShowsError,Pass
+REQ-04,Inventory shows all products with name; price and image,"TC-INV-01, TC-INV-02, TC-INV-06",UI-04,InventoryTests.sixProductsShownWithNamePriceAndImage,Pass
+REQ-05,Products can be sorted by price and name,TC-INV-03 to TC-INV-05,"UI-05, UI-06, UI-07","InventoryTests.sortPriceLowToHigh / sortPriceHighToLow / sortNameZToA",Pass
+REQ-06,User can add and remove cart items and the badge updates,"TC-CRT-01, TC-CRT-02, TC-CRT-04","UI-08, UI-09","CartTests.addOneItemBadgeShowsOne / addThreeRemoveOne",Pass
+REQ-07,Cart contents persist across navigation,TC-CRT-03,UI-10,CartTests.cartKeepsItemsAfterNavigation,Pass
+REQ-08,User can complete checkout,"TC-CHK-01, TC-CHK-07",UI-11,CheckoutTests.checkoutHappyPath,Pass
+REQ-09,Checkout validates required fields,TC-CHK-02 to TC-CHK-04,UI-12,CheckoutTests.checkoutFieldValidation,Pass
+REQ-10,Order totals are calculated correctly (8% tax),TC-CHK-05,UI-13,CheckoutTests.itemTotalPlusTaxEqualsTotal,Pass
+REQ-11,Logged-out users cannot see protected pages,"TC-OUT-01, TC-OUT-02",UI-14,LoginTests.logoutThenBackDoesNotShowInventory,Pass
+REQ-12,Reset App State clears the cart,"TC-OUT-03, TC-OUT-04","UI-15, UI-KD-07","CartTests.resetAppStateClearsCart / KnownDefectTests.resetAppStateResetsButtons",Pass (DEF-007 open)
+REQ-13,All user types get a working store,TC-BUG-01 to TC-BUG-06,UI-KD-01 to UI-KD-06,KnownDefectTests.*,Fail (DEF-001 to DEF-006)
+REQ-14,API health check responds,-,API-01,AuthApiTests.pingReturns201,Pass (DEF-008 noted)
+REQ-15,API issues a token for valid credentials only,-,"API-02, API-03","AuthApiTests.validAuthReturnsToken / wrongPasswordReturnsNoToken",Pass (DEF-009 noted)
+REQ-16,API creates and returns bookings correctly,-,"API-04, API-05, API-06, API-12","BookingApiTests.createBookingResponseEqualsRequest / getByIdReturnsSameData / bookingMatchesJsonSchema / dataDrivenCreate",Pass
+REQ-17,API updates bookings only with a token,-,"API-07, API-08, API-09","BookingApiTests.updateWithToken / updateWithoutTokenReturns403 / partialUpdateChangesOnlySentFields",Pass (DEF-010 noted)
+REQ-18,API deletes bookings and handles missing IDs,-,"API-10, API-11","BookingApiTests.deleteThenGetReturns404 / nonExistentIdReturns404",Pass (DEF-011 noted)
+REQ-19,API responds within 3 seconds,-,API-13,BookingApiTests.responseTimeUnderLimit,Pass
+REQ-20,API rejects invalid request bodies with 400,-,API-KD-01,BookingApiTests.invalidBodyReturns400,Fail (DEF-012)
+REQ-21,Catalog has exactly 6 active products,-,DB-01,ProductDataTests.exactlySixActiveProducts,Pass
+REQ-22,UI product data matches the reference database,TC-INV-02,DB-02,ProductDataTests.uiInventoryMatchesProductsTable,Pass
+REQ-23,API booking data matches what is stored in the database,-,DB-03,BookingDataTests.apiBookingRoundTripThroughDb,Pass
+REQ-24,Order data is consistent (totals; prices; users; duplicates),-,DB-04,DataQualityTests.dataQualityCheckFindsSeededDefects,Pass (finds all seeded defects)
+REQ-25,Every order item belongs to an existing order,-,DB-05,DataQualityTests.everyOrderItemHasAnOrder,Pass

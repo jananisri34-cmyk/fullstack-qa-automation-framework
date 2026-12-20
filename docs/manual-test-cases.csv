@@ -1,0 +1,41 @@
+ID,Module,Title,Preconditions,Steps,Test Data,Expected Result,Priority,Type,Automated By
+TC-LOG-01,Login,Valid login,Login page open,1. Enter username 2. Enter password 3. Click Login,standard_user / secret_sauce,Inventory page opens with title Products,High,Positive,UI-01
+TC-LOG-02,Login,Locked-out user,Login page open,1. Enter locked user 2. Enter password 3. Click Login,locked_out_user / secret_sauce,Error: Sorry this user has been locked out; stays on login page,High,Negative,UI-02
+TC-LOG-03,Login,Wrong password,Login page open,1. Enter valid user 2. Enter wrong password 3. Click Login,standard_user / wrong_password,Error: Username and password do not match,High,Negative,UI-03
+TC-LOG-04,Login,Unknown username,Login page open,1. Enter unknown user 2. Enter password 3. Click Login,unknown_user / secret_sauce,Error: Username and password do not match,Medium,Negative,UI-03
+TC-LOG-05,Login,Empty username,Login page open,1. Leave username empty 2. Enter password 3. Click Login,"(empty) / secret_sauce",Error: Username is required,Medium,Negative,UI-03
+TC-LOG-06,Login,Empty password,Login page open,1. Enter username 2. Leave password empty 3. Click Login,standard_user / (empty),Error: Password is required,Medium,Negative,UI-03
+TC-LOG-07,Login,Both fields empty,Login page open,1. Click Login with empty fields,(empty) / (empty),Error: Username is required,Low,Negative,UI-03
+TC-LOG-08,Login,Username is case sensitive,Login page open,1. Enter username in capitals 2. Enter password 3. Click Login,STANDARD_USER / secret_sauce,Error: Username and password do not match,Low,Negative,UI-03
+TC-LOG-09,Login,Error message can be closed,Error shown on login page,1. Click the X on the error,-,Error message disappears,Low,UI,Manual
+TC-INV-01,Inventory,Six products shown,Logged in as standard_user,1. View inventory page,-,6 products each with name; price and image,High,Positive,UI-04
+TC-INV-02,Inventory,Product prices correct,Logged in,1. Compare prices with catalog,Catalog in products table,Prices match the catalog,High,Positive,"UI-04, DB-02"
+TC-INV-03,Inventory,Sort price low to high,Logged in,1. Choose Price (low to high),-,Prices in ascending order,Medium,Positive,UI-05
+TC-INV-04,Inventory,Sort price high to low,Logged in,1. Choose Price (high to low),-,Prices in descending order,Medium,Positive,UI-06
+TC-INV-05,Inventory,Sort name Z to A,Logged in,1. Choose Name (Z to A),-,Names in reverse alphabetical order,Medium,Positive,UI-07
+TC-INV-06,Inventory,Sort name A to Z (default),Logged in,1. Open inventory,-,Names in alphabetical order,Low,Positive,UI-04
+TC-PRD-01,Product,Open product details,Logged in,1. Click a product name,Sauce Labs Backpack,Details page shows same name; price; description,Medium,Positive,Manual
+TC-PRD-02,Product,Add to cart from details page,On product details page,1. Click Add to cart,-,Badge shows 1; button changes to Remove,Medium,Positive,Manual
+TC-PRD-03,Product,Back to products,On product details page,1. Click Back to products,-,Inventory page opens,Low,Positive,Manual
+TC-CRT-01,Cart,Add one item,Logged in,1. Click Add to cart on one product,Sauce Labs Backpack,Badge shows 1; item in cart,High,Positive,UI-08
+TC-CRT-02,Cart,Add three and remove one,Logged in,1. Add 3 products 2. Remove 1,"Backpack, Bike Light, Bolt T-Shirt",Badge 3 then 2; cart lists remaining 2,High,Positive,UI-09
+TC-CRT-03,Cart,Cart keeps items after navigation,Items in cart,1. Open cart 2. Continue shopping 3. Refresh,-,Badge and cart unchanged,Medium,Positive,UI-10
+TC-CRT-04,Cart,Remove item on cart page,Item in cart,1. Open cart 2. Click Remove,-,Item removed; badge updates,Medium,Positive,Manual
+TC-CRT-05,Cart,Empty cart,Cart empty,1. Open cart,-,No items listed; no badge,Low,Positive,Manual
+TC-CHK-01,Checkout,Checkout happy path,One item in cart,1. Checkout 2. Fill info 3. Continue 4. Finish,Asha / Sharma / 110001,Thank you for your order! shown; cart empty,High,Positive,UI-11
+TC-CHK-02,Checkout,First name required,On checkout info page,1. Leave first name empty 2. Continue,"(empty), Sharma, 110001",Error: First Name is required,High,Negative,UI-12
+TC-CHK-03,Checkout,Last name required,On checkout info page,1. Leave last name empty 2. Continue,"Asha, (empty), 110001",Error: Last Name is required,High,Negative,UI-12
+TC-CHK-04,Checkout,Postal code required,On checkout info page,1. Leave postal code empty 2. Continue,"Asha, Sharma, (empty)",Error: Postal Code is required,High,Negative,UI-12
+TC-CHK-05,Checkout,Totals calculated correctly,3 items in cart,1. Go to overview 2. Check totals,"Backpack, Fleece Jacket, Onesie",Item total = sum of prices; tax = 8%; total = item total + tax,High,Positive,UI-13
+TC-CHK-06,Checkout,Cancel on overview,On overview page,1. Click Cancel,-,Returns to inventory; cart unchanged,Low,Positive,Manual
+TC-CHK-07,Checkout,Back home after order,Order complete,1. Click Back Home,-,Inventory page; cart empty,Low,Positive,UI-11
+TC-OUT-01,Logout/Reset,Logout,Logged in,1. Open menu 2. Click Logout,-,Login page shown,High,Positive,UI-14
+TC-OUT-02,Logout/Reset,Back after logout,Logged out,1. Press browser Back,-,Inventory not shown; error: You can only access /inventory.html when logged in,High,Security,UI-14
+TC-OUT-03,Logout/Reset,Reset App State clears cart,Items in cart,1. Open menu 2. Reset App State,-,Badge removed; cart empty,Medium,Positive,UI-15
+TC-OUT-04,Logout/Reset,Reset App State resets buttons,Items in cart,1. Reset App State 2. Look at product buttons,-,Buttons show Add to cart again,Medium,Positive,UI-KD-07 (fails: DEF-007)
+TC-BUG-01,Buggy users,problem_user product images,Logged in as problem_user,1. View inventory,-,Each product shows its own image,Medium,Exploratory,UI-KD-01 (fails: DEF-001)
+TC-BUG-02,Buggy users,problem_user sorting,Logged in as problem_user,1. Sort Z to A,-,Names in reverse order,Medium,Exploratory,UI-KD-02 (fails: DEF-002)
+TC-BUG-03,Buggy users,problem_user last name field,problem_user at checkout,1. Type last name,Sharma,Field keeps typed text,High,Exploratory,UI-KD-03 (fails: DEF-003)
+TC-BUG-04,Buggy users,error_user add to cart,Logged in as error_user,1. Add all 6 products,-,Badge shows 6,High,Exploratory,UI-KD-04 (fails: DEF-004)
+TC-BUG-05,Buggy users,performance_glitch_user login time,Login page open,1. Log in as performance_glitch_user,-,Inventory within 3 seconds,Medium,Performance,UI-KD-05 (fails: DEF-005)
+TC-BUG-06,Buggy users,visual_user prices,Logged in as visual_user,1. Compare prices with catalog,-,Prices match catalog,High,Exploratory,UI-KD-06 (fails: DEF-006)
